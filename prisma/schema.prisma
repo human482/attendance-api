@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  user
+  admin
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  email        String       @unique
+  name         String
+  passwordHash String
+  role         Role         @default(user)
+  createdAt    DateTime     @default(now())
+  lessons      Lesson[]
+  marks        Attendance[]
+}
+
+model Group {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  course   Int
+  students Student[]
+  lessons  Lesson[]
+}
+
+model Student {
+  id          Int          @id @default(autoincrement())
+  fullName    String
+  studentCode String       @unique
+  groupId     Int
+  group       Group        @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  attendances Attendance[]
+}
+
+model Lesson {
+  id          Int          @id @default(autoincrement())
+  subject     String
+  date        DateTime
+  groupId     Int
+  teacherId   Int
+  group       Group        @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  teacher     User         @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+  attendances Attendance[]
+
+  @@index([groupId, date])
+}
+
+model Attendance {
+  id         Int              @id @default(autoincrement())
+  lessonId   Int
+  studentId  Int
+  status     AttendanceStatus
+  comment    String?
+  markedById Int
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  lesson     Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  student    Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  markedBy   User             @relation(fields: [markedById], references: [id], onDelete: Restrict)
+
+  @@unique([lessonId, studentId])
+}

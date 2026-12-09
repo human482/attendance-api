@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Отчёты — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html">Занятия</a>
+          <a href="groups.html">Группы</a>
+          <a href="students.html">Студенты</a>
+          <a href="reports.html" class="active">Отчёты</a>
+          <a href="users.html" data-admin hidden>Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1>Отчёт о посещаемости</h1>
+      <div class="card">
+        <div class="field" style="max-width: 260px">
+          <label for="rgroup">Группа</label
+          ><select id="rgroup"></select>
+        </div>
+        <p class="hint">Посещаемость = (был + опоздал) / все отметки студента.</p>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Студент</th>
+              <th>Был</th>
+              <th>Н/б</th>
+              <th>Опоздал</th>
+              <th>Уваж.</th>
+              <th>Всего</th>
+              <th>Посещаемость</th>
+            </tr>
+          </thead>
+          <tbody id="report-body"></tbody>
+        </table>
+        <div id="report-empty" class="empty" hidden>Нет групп</div>
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/reports.js"></script>
+  </body>
+</html>

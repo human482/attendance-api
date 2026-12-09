@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Занятие — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html" class="active">Занятия</a>
+          <a href="groups.html">Группы</a>
+          <a href="students.html">Студенты</a>
+          <a href="reports.html">Отчёты</a>
+          <a href="users.html" data-admin hidden>Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <p><a href="lessons.html">← К списку занятий</a></p>
+      <div class="row between">
+        <div>
+          <h1 id="lesson-title"></h1>
+          <div id="lesson-meta" class="muted"></div>
+        </div>
+        <div id="lesson-actions" class="actions" hidden>
+          <button id="btn-edit-lesson" class="btn" type="button">Изменить</button>
+          <button id="btn-delete-lesson" class="btn danger" type="button">Удалить</button>
+        </div>
+      </div>
+      <p id="lesson-readonly" class="muted" hidden>
+        Занятие ведёт другой преподаватель: отметки доступны только для просмотра.
+      </p>
+      <div class="card">
+        <div id="lesson-summary" class="summary"></div>
+        <div id="mark-all-row" class="row" style="margin-bottom: 10px" hidden>
+          <button id="btn-mark-all" class="btn small" type="button">
+            Отметить всех неотмеченных присутствующими
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Студент</th>
+                <th>Статус</th>
+                <th>Комментарий</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="attendance-body"></tbody>
+          </table>
+          <div id="attendance-empty" class="empty" hidden>В группе нет студентов</div>
+        </div>
+      </div>
+    </main>
+    <dialog id="dlg-lesson">
+      <h2 id="dlg-lesson-title">Новое занятие</h2>
+      <form id="form-lesson" class="form-col" method="dialog">
+        <div class="field">
+          <label for="l_subject">Дисциплина</label
+          ><input id="l_subject" type="text" minlength="2" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="l_date">Дата и время</label
+          ><input id="l_date" type="datetime-local" required />
+        </div>
+        <div class="field">
+          <label for="l_group">Группа</label
+          ><select id="l_group" required></select>
+        </div>
+        <div class="err"></div>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button
+          ><button class="btn" type="button" data-close>Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-confirm">
+      <h2>Подтверждение</h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button id="confirm-yes" class="btn danger" type="button">Удалить</button>
+        <button class="btn" type="button" data-close>Отмена</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/lesson.js"></script>
+  </body>
+</html>

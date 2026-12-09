@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Группы — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html">Занятия</a>
+          <a href="groups.html" class="active">Группы</a>
+          <a href="students.html">Студенты</a>
+          <a href="reports.html">Отчёты</a>
+          <a href="users.html" data-admin hidden>Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="row between">
+        <h1>Группы</h1>
+        <button id="btn-new-group" class="btn primary" type="button" data-admin hidden>
+          + Новая группа
+        </button>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Группа</th>
+              <th>Курс</th>
+              <th>Студентов</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="groups-body"></tbody>
+        </table>
+        <div id="groups-empty" class="empty" hidden>Групп пока нет</div>
+      </div>
+      <p class="hint" data-user-only>Группы и студентов добавляет администратор.</p>
+    </main>
+    <dialog id="dlg-group">
+      <h2 id="dlg-group-title">Новая группа</h2>
+      <form id="form-group" class="form-col" method="dialog">
+        <div class="field">
+          <label for="g_name">Название</label
+          ><input id="g_name" type="text" minlength="2" maxlength="30" required />
+        </div>
+        <div class="field">
+          <label for="g_course">Курс (1–4)</label
+          ><input id="g_course" type="number" min="1" max="4" required />
+        </div>
+        <div class="err"></div>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button
+          ><button class="btn" type="button" data-close>Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-confirm">
+      <h2>Подтверждение</h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button id="confirm-yes" class="btn danger" type="button">Удалить</button>
+        <button class="btn" type="button" data-close>Отмена</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/groups.js"></script>
+  </body>
+</html>

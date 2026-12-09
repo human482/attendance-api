@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пользователи — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html">Занятия</a>
+          <a href="groups.html">Группы</a>
+          <a href="students.html">Студенты</a>
+          <a href="reports.html">Отчёты</a>
+          <a href="users.html" data-admin hidden class="active">Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1>Пользователи</h1>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Имя</th>
+              <th>Email</th>
+              <th>Роль</th>
+              <th>Создан</th>
+            </tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/users.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Студенты — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html">Занятия</a>
+          <a href="groups.html">Группы</a>
+          <a href="students.html" class="active">Студенты</a>
+          <a href="reports.html">Отчёты</a>
+          <a href="users.html" data-admin hidden>Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="row between">
+        <h1>Студенты</h1>
+        <button id="btn-new-student" class="btn primary" type="button" data-admin hidden>
+          + Новый студент
+        </button>
+      </div>
+      <div class="card">
+        <div class="field" style="max-width: 260px">
+          <label for="sgroup">Группа</label
+          ><select id="sgroup"></select>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ФИО</th>
+              <th>Код</th>
+              <th>Группа</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="students-body"></tbody>
+        </table>
+        <div id="students-empty" class="empty" hidden>Студентов не найдено</div>
+      </div>
+    </main>
+    <dialog id="dlg-student">
+      <h2 id="dlg-student-title">Новый студент</h2>
+      <form id="form-student" class="form-col" method="dialog">
+        <div class="field">
+          <label for="s_name">ФИО</label
+          ><input id="s_name" type="text" minlength="3" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="s_code">Студенческий код</label
+          ><input id="s_code" type="text" minlength="3" maxlength="20" required />
+        </div>
+        <div class="field">
+          <label for="s_group">Группа</label
+          ><select id="s_group" required></select>
+        </div>
+        <div class="err"></div>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button
+          ><button class="btn" type="button" data-close>Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-confirm">
+      <h2>Подтверждение</h2>
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button id="confirm-yes" class="btn danger" type="button">Удалить</button>
+        <button class="btn" type="button" data-close>Отмена</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/students.js"></script>
+  </body>
+</html>

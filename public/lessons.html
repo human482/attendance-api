@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Занятия — Учёт посещаемости</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="brand">Посещаемость</span>
+        <nav class="nav">
+          <a href="lessons.html" class="active">Занятия</a>
+          <a href="groups.html">Группы</a>
+          <a href="students.html">Студенты</a>
+          <a href="reports.html">Отчёты</a>
+          <a href="users.html" data-admin hidden>Пользователи</a>
+        </nav>
+        <div class="who">
+          <span id="me-name"></span><span id="me-role" class="badge"></span>
+          <button id="btn-logout" class="btn small" type="button">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="row between">
+        <h1>Занятия</h1>
+        <button id="btn-new-lesson" class="btn primary" type="button">+ Новое занятие</button>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label for="fgroup">Группа</label
+            ><select id="fgroup"></select>
+          </div>
+          <div class="field"><label for="ffrom">С даты</label><input id="ffrom" type="date" /></div>
+          <div class="field"><label for="fto">По дату</label><input id="fto" type="date" /></div>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Дисциплина</th>
+              <th>Группа</th>
+              <th>Преподаватель</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lessons-body"></tbody>
+        </table>
+        <div id="lessons-empty" class="empty" hidden>Занятий не найдено</div>
+      </div>
+    </main>
+    <dialog id="dlg-lesson">
+      <h2 id="dlg-lesson-title">Новое занятие</h2>
+      <form id="form-lesson" class="form-col" method="dialog">
+        <div class="field">
+          <label for="l_subject">Дисциплина</label
+          ><input id="l_subject" type="text" minlength="2" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="l_date">Дата и время</label
+          ><input id="l_date" type="datetime-local" required />
+        </div>
+        <div class="field">
+          <label for="l_group">Группа</label
+          ><select id="l_group" required></select>
+        </div>
+        <div class="err"></div>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button
+          ><button class="btn" type="button" data-close>Отмена</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/lessons.js"></script>
+  </body>
+</html>
