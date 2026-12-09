@@ -2,12 +2,14 @@
 
 Курсовая работа по ПМ4 «Разработка браузерных приложений». Стек: Node.js (ES Modules), Express 5, Prisma ORM 7, PostgreSQL, JWT, Argon2id.
 
+Репозиторий: https://github.com/human482/attendance-api
+
 ## Быстрый старт
 
 Требуется: **Node.js ≥ 22.18**, **PostgreSQL ≥ 14**, Git.
 
 ```bash
-git clone <URL-репозитория> && cd attendance-api
+git clone https://github.com/human482/attendance-api.git && cd attendance-api
 npm install
 cp .env.example .env            # впишите свой пароль PostgreSQL и JWT_SECRET
 createdb -U postgres attendance_db   # или: CREATE DATABASE attendance_db; в psql
